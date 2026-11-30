@@ -28,6 +28,7 @@
 		<nav class="nav" aria-label="Main">
 			<a href="#features">Features</a>
 			<a href="#how">How it works</a>
+			<a href="#screens">Screenshots</a>
 			<a href="#pricing">Pricing</a>
 			<a href="#faq">FAQ</a>
 		</nav>
@@ -111,7 +112,56 @@
 	</div>
 </section>
 
-<section id="how" class="alt-bg">
+<section id="screens" class="alt-bg">
+	<div class="wrap">
+		<div class="section-title">
+			<h2 class="display">See it in action</h2>
+			<p>The settings, as a property owner sees them. Click a picture to enlarge it.</p>
+		</div>
+		<div class="shots">
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-property.webp" aria-label="Your property information"><img src="assets/shots/en-property-sm.webp" alt="Your property information" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Your property information <span class="tag">Free</span></strong>Write it once: Avra answers only from here. Pro can draft it from your existing pages.</figcaption>
+			</figure>
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-faq.webp" aria-label="Quick answers"><img src="assets/shots/en-faq-sm.webp" alt="Quick answers" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Quick answers <span class="tag">Free</span></strong>Instant, exact replies to the questions guests ask most — no AI needed.</figcaption>
+			</figure>
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-calendars.webp" aria-label="Availability from your calendars"><img src="assets/shots/en-calendars-sm.webp" alt="Availability from your calendars" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Availability from your calendars <span class="tag pro">Pro</span></strong>Paste the iCal links of Airbnb, Booking.com or any other platform, per unit.</figcaption>
+			</figure>
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-prices.webp" aria-label="Prices & long-stay discounts"><img src="assets/shots/en-prices-sm.webp" alt="Prices & long-stay discounts" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Prices & long-stay discounts <span class="tag pro">Pro</span></strong>Prices per season and unit, extra guests and discounts from a number of nights.</figcaption>
+			</figure>
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-appearance.webp" aria-label="Look & texts with live preview"><img src="assets/shots/en-appearance-sm.webp" alt="Look & texts with live preview" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Look & texts with live preview <span class="tag pro">Pro</span></strong>Themes, colours, name, photo and texts — see every change before you save.</figcaption>
+			</figure>
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-log.webp" aria-label="Visitor questions"><img src="assets/shots/en-log-sm.webp" alt="Visitor questions" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Visitor questions <span class="tag">Free</span></strong>Everything guests asked, in every language — and what Avra answered.</figcaption>
+			</figure>
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-requests.webp" aria-label="Booking requests"><img src="assets/shots/en-requests-sm.webp" alt="Booking requests" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Booking requests <span class="tag pro">Pro</span></strong>Requests with dates, guests and price, emailed to you and tracked here.</figcaption>
+			</figure>
+			<figure class="shot">
+				<button type="button" data-full="assets/shots/en-stats.webp" aria-label="Statistics"><img src="assets/shots/en-stats-sm.webp" alt="Statistics" width="800" height="588" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Statistics <span class="tag pro">Pro</span></strong>Conversations, answers and actions — plus a weekly email report.</figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<dialog class="lightbox" id="lightbox">
+	<button type="button" class="close" aria-label="Close">×</button>
+	<img src="" alt="">
+	<p></p>
+</dialog>
+
+<section id="how">
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="display">Ready in an evening</h2>
@@ -125,7 +175,7 @@
 	</div>
 </section>
 
-<section id="pricing">
+<section id="pricing" class="alt-bg">
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="display">Simple pricing</h2>
@@ -179,7 +229,7 @@
 	</div>
 </section>
 
-<section id="faq" class="alt-bg">
+<section id="faq">
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="display">Questions</h2>
@@ -221,7 +271,7 @@
 	</div>
 </section>
 
-<section class="contact">
+<section class="contact alt-bg">
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="display">Questions before you start?</h2>
@@ -244,5 +294,21 @@
 	</div>
 </footer>
 
+<script>
+(function () {
+	var box = document.getElementById('lightbox');
+	if (!box || !box.showModal) { return; }
+	var img = box.querySelector('img'), cap = box.querySelector('p');
+	document.querySelectorAll('.shot button[data-full]').forEach(function (b) {
+		b.addEventListener('click', function () {
+			img.src = b.getAttribute('data-full');
+			img.alt = b.getAttribute('aria-label');
+			cap.textContent = b.getAttribute('aria-label');
+			box.showModal();
+		});
+	});
+	box.addEventListener('click', function () { box.close(); });
+})();
+</script>
 </body>
 </html>
