@@ -116,7 +116,32 @@
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="display">See it in action</h2>
-			<p>The settings, as a property owner sees them. Click a picture to enlarge it.</p>
+			<p>What your guests see, and what you see. Click a picture to enlarge it.</p>
+		</div>
+		<div class="phones-title">
+			<h3 class="display">The chat, as your guests see it</h3>
+			<p>On a phone, where most of your guests are. Click to enlarge.</p>
+		</div>
+		<div class="phones">
+			<figure class="phone-shot">
+				<button type="button" data-full="assets/shots/en-w-chat.webp" aria-label="Answers in their language"><img src="assets/shots/en-w-chat-sm.webp" alt="Answers in their language" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Answers in their language <span class="tag">Free</span></strong>From your information and quick answers.</figcaption>
+			</figure>
+			<figure class="phone-shot">
+				<button type="button" data-full="assets/shots/en-w-free.webp" aria-label="Availability with prices"><img src="assets/shots/en-w-free-sm.webp" alt="Availability with prices" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Availability with prices <span class="tag pro">Pro</span></strong>Real dates from your calendars, with indicative prices.</figcaption>
+			</figure>
+			<figure class="phone-shot">
+				<button type="button" data-full="assets/shots/en-w-nearby.webp" aria-label="Dates taken? Nearby dates"><img src="assets/shots/en-w-nearby-sm.webp" alt="Dates taken? Nearby dates" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Dates taken? Nearby dates <span class="tag pro">Pro</span></strong>Avra suggests the nearest free stays of the same length.</figcaption>
+			</figure>
+			<figure class="phone-shot">
+				<button type="button" data-full="assets/shots/en-w-request.webp" aria-label="Booking request"><img src="assets/shots/en-w-request-sm.webp" alt="Booking request" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Booking request <span class="tag pro">Pro</span></strong>Dates, guests and price filled in — sent to your email.</figcaption>
+			</figure>
+		</div>
+		<div class="phones-title">
+			<h3 class="display">The settings, as you see them</h3>
 		</div>
 		<div class="shots">
 			<figure class="shot">
@@ -299,7 +324,7 @@
 	var box = document.getElementById('lightbox');
 	if (!box || !box.showModal) { return; }
 	var img = box.querySelector('img'), cap = box.querySelector('p');
-	document.querySelectorAll('.shot button[data-full]').forEach(function (b) {
+	document.querySelectorAll('button[data-full]').forEach(function (b) {
 		b.addEventListener('click', function () {
 			img.src = b.getAttribute('data-full');
 			img.alt = b.getAttribute('aria-label');

@@ -117,7 +117,32 @@
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="display">Δείτε το στην πράξη</h2>
-			<p>Οι ρυθμίσεις, όπως τις βλέπει ο ιδιοκτήτης. Πατήστε μια εικόνα για μεγέθυνση.</p>
+			<p>Τι βλέπουν οι επισκέπτες σας και τι βλέπετε εσείς. Πατήστε μια εικόνα για μεγέθυνση.</p>
+		</div>
+		<div class="phones-title">
+			<h3 class="display">Η συνομιλία, όπως τη βλέπουν οι επισκέπτες</h3>
+			<p>Στο κινητό, από όπου έρχονται οι περισσότεροι. Πατήστε για μεγέθυνση.</p>
+		</div>
+		<div class="phones">
+			<figure class="phone-shot">
+				<button type="button" data-full="../assets/shots/el-w-chat.webp" aria-label="Απαντά στη γλώσσα τους"><img src="../assets/shots/el-w-chat-sm.webp" alt="Απαντά στη γλώσσα τους" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Απαντά στη γλώσσα τους <span class="tag">Δωρεάν</span></strong>Από τις πληροφορίες σας και τις έτοιμες απαντήσεις.</figcaption>
+			</figure>
+			<figure class="phone-shot">
+				<button type="button" data-full="../assets/shots/el-w-free.webp" aria-label="Διαθεσιμότητα με τιμές"><img src="../assets/shots/el-w-free-sm.webp" alt="Διαθεσιμότητα με τιμές" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Διαθεσιμότητα με τιμές <span class="tag pro">Pro</span></strong>Πραγματικές ημερομηνίες από τα ημερολόγιά σας, με ενδεικτική τιμή.</figcaption>
+			</figure>
+			<figure class="phone-shot">
+				<button type="button" data-full="../assets/shots/el-w-nearby.webp" aria-label="Πιασμένες ημερομηνίες; Κοντινές"><img src="../assets/shots/el-w-nearby-sm.webp" alt="Πιασμένες ημερομηνίες; Κοντινές" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Πιασμένες ημερομηνίες; Κοντινές <span class="tag pro">Pro</span></strong>Η Avra προτείνει τις πιο κοντινές ελεύθερες, με την ίδια διάρκεια.</figcaption>
+			</figure>
+			<figure class="phone-shot">
+				<button type="button" data-full="../assets/shots/el-w-request.webp" aria-label="Αίτημα κράτησης"><img src="../assets/shots/el-w-request-sm.webp" alt="Αίτημα κράτησης" width="390" height="844" loading="lazy" decoding="async"></button>
+				<figcaption><strong>Αίτημα κράτησης <span class="tag pro">Pro</span></strong>Ημερομηνίες, άτομα και τιμή συμπληρωμένα — στο email σας.</figcaption>
+			</figure>
+		</div>
+		<div class="phones-title">
+			<h3 class="display">Οι ρυθμίσεις, όπως τις βλέπετε εσείς</h3>
 		</div>
 		<div class="shots">
 			<figure class="shot">
@@ -300,7 +325,7 @@
 	var box = document.getElementById('lightbox');
 	if (!box || !box.showModal) { return; }
 	var img = box.querySelector('img'), cap = box.querySelector('p');
-	document.querySelectorAll('.shot button[data-full]').forEach(function (b) {
+	document.querySelectorAll('button[data-full]').forEach(function (b) {
 		b.addEventListener('click', function () {
 			img.src = b.getAttribute('data-full');
 			img.alt = b.getAttribute('aria-label');

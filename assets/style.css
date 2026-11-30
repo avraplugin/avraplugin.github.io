@@ -803,3 +803,79 @@ section {
 	line-height: 1;
 	cursor: pointer;
 }
+
+/* Chat screenshots (phone) */
+.phones-title {
+	text-align: center;
+	margin: 56px auto 22px;
+	max-width: 680px;
+}
+
+.phones-title h3 {
+	font-size: clamp(24px, 3.4vw, 32px);
+	color: var(--forest);
+	margin: 0 0 6px;
+}
+
+.phones-title p {
+	margin: 0;
+	color: var(--ink-2);
+}
+
+.phones {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 20px;
+}
+
+@media (max-width: 900px) {
+	.phones {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.phone-shot {
+	margin: 0;
+	text-align: center;
+}
+
+.phone-shot button {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: zoom-in;
+}
+
+.phone-shot img {
+	width: 100%;
+	aspect-ratio: 390 / 844;
+	object-fit: cover;
+	object-position: top;
+	border-radius: 22px;
+	border: 6px solid #1d2a28;
+	box-shadow: var(--shadow);
+	background: var(--white);
+}
+
+.phone-shot figcaption {
+	margin-top: 12px;
+	font-size: 15px;
+	color: var(--ink-2);
+}
+
+.phone-shot figcaption strong {
+	display: block;
+	color: var(--ink);
+	margin-bottom: 2px;
+}
+
+.phone-shot .tag {
+	margin-left: 4px;
+	vertical-align: middle;
+}
+
+.section-title + .phones-title {
+	margin-top: 0;
+}
